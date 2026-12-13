@@ -1,0 +1,77 @@
+# Render Blueprint for the EvalForge API.
+#
+# Free-tier notes:
+# - The free web service sleeps after inactivity and cold-starts on the next request.
+# - Render free PostgreSQL is time-limited; using Supabase's free PostgreSQL is
+#   recommended for a longer-lived portfolio demo. Set DATABASE_URL manually.
+# - No background worker is defined here. The public demo is read-only and uses
+#   pre-seeded data, so documents/experiments are not processed at request time.
+#   If you need writable experiments, run `python -m app.worker` on a host that
+#   permits long-running processes (a paid worker or a local machine).
+#
+# Deploy with: Render Dashboard → New → Blueprint → select this repository.
+services:
+  - type: web
+    name: evalforge-api
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/v1/health
+    dockerCommand: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"
+    autoDeploy: true
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: LOG_LEVEL
+        value: INFO
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      # Set this to the Supabase (or other) PostgreSQL connection string with the
+      # psycopg driver, e.g. postgresql+psycopg://user:pass@host:5432/postgres
+      - key: DATABASE_URL
+        sync: false
+      # Set to the deployed frontend origin, e.g. https://evalforge.pages.dev
+      - key: CORS_ORIGINS
+        sync: false
+      - key: DEMO_ENABLED
+        value: "true"
+      - key: DEMO_EMAIL
+        value: demo@example.com
+      - key: DEMO_TOKEN_EXPIRE_MINUTES
+        value: "60"
+      - key: ALLOW_REGISTRATION
+        value: "false"
+      - key: SEED_DEMO_ON_STARTUP
+        value: "true"
+      - key: QUEUE_BACKEND
+        value: database
+      - key: EMBEDDING_PROVIDER
+        value: hash
+      - key: EMBEDDING_DIMENSION
+        value: "256"
+      - key: RETRIEVAL_TOP_K
+        value: "5"
+      - key: MAX_CONTEXT_CHARS
+        value: "6000"
+      - key: MAX_UPLOAD_BYTES
+        value: "10485760"
+      - key: MAX_DATASET_IMPORT_BYTES
+        value: "5242880"
+      - key: MAX_DATASET_IMPORT_ROWS
+        value: "5000"
+      - key: LLM_PROVIDER
+        value: mock
+      - key: ENABLE_LLM_JUDGE
+        value: "false"
+      - key: RATE_LIMIT_ENABLED
+        value: "true"
+      - key: RATE_LIMIT_WINDOW_SECONDS
+        value: "60"
+      - key: RATE_LIMIT_AUTH_PER_WINDOW
+        value: "20"
+      - key: RATE_LIMIT_EXPENSIVE_PER_WINDOW
+        value: "60"

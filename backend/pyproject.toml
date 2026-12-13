@@ -1,0 +1,47 @@
+[project]
+name = "evalforge-backend"
+version = "0.1.0"
+description = "EvalForge backend — evaluation and observability for RAG applications."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.115,<1.0",
+    "uvicorn[standard]>=0.34,<1.0",
+    "pydantic>=2.10,<3.0",
+    "pydantic-settings>=2.7,<3.0",
+    "sqlalchemy>=2.0,<3.0",
+    "alembic>=1.14,<2.0",
+    "psycopg[binary]>=3.2,<4.0",
+    "pyjwt>=2.10,<3.0",
+    "pwdlib[argon2]>=0.2,<1.0",
+    "email-validator>=2.2,<3.0",
+    "boto3>=1.35,<2.0",
+    "pypdf>=5.0,<8.0",
+    "python-multipart>=0.0.18,<1.0",
+    "pgvector>=0.3,<1.0",
+    "httpx>=0.28,<1.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3,<9.0",
+    "ruff>=0.8,<1.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["app", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.ruff.lint.per-file-ignores]
+"migrations/versions/*" = ["E501"]
