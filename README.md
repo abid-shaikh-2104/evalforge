@@ -1,5 +1,7 @@
 # EvalForge
 
+[![CI](https://github.com/abid-shaikh-2104/evalforge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/abid-shaikh-2104/evalforge/actions/workflows/ci.yml)
+
 **Evaluation and observability for RAG applications.**
 
 EvalForge is a developer platform for building, evaluating, comparing, and debugging
