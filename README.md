@@ -15,6 +15,16 @@ executes repeatable evaluation experiments, and exposes traces for inspection.
 > **Live demo:** add the Cloudflare Pages URL here after deploying
 > ([deployment guide](docs/DEPLOYMENT.md)). Visitors need no account or API key.
 
+## Screenshots
+
+| Grounded query with retrieved sources | Experiment metrics and per-example results |
+|---|---|
+| ![Query panel](docs/screenshots/query.png) | ![Experiment results](docs/screenshots/experiments.png) |
+| **Experiment comparison — metric deltas and config diff** | **Execution traces — retrieval and generation timeline** |
+| ![Experiment comparison](docs/screenshots/comparison.png) | ![Execution traces](docs/screenshots/traces.png) |
+| **Public read-only demo landing** | **Seeded demo dashboard (sample data)** |
+| ![Landing page](docs/screenshots/landing.png) | ![Demo dashboard](docs/screenshots/demo-dashboard.png) |
+
 ## Stack
 
 | Layer | Technology |
