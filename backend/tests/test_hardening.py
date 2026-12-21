@@ -258,7 +258,14 @@ def test_sqs_discards_malformed_notification_then_recovers_job(client, db_sessio
     assert fake.deleted, "the malformed message should be discarded"
 
 
-def test_security_headers_and_request_id(client) -> None:
+def test_security_headers_and_request_id(client, monkeypatch) -> None:
+    from app.api.v1 import health as health_module
+
+    monkeypatch.setattr(
+        health_module,
+        "check_database_health",
+        lambda: {"database": "reachable", "pgvector": True},
+    )
     response = client.get("/api/v1/health")
     assert response.status_code == 200
     assert response.headers["X-Content-Type-Options"] == "nosniff"
