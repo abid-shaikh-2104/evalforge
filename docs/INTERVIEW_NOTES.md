@@ -37,7 +37,8 @@ startup fails fast if it is selected without a key.
 
 ### Why custom metrics instead of RAGAS?
 
-The blueprint forbids mislabeling simplified metrics as canonical RAGAS. The implementation
+The [project blueprint](PROJECT_BLUEPRINT.md) forbids mislabeling simplified metrics as
+canonical RAGAS. The implementation
 has documented heuristic context precision/recall and faithfulness, embedding-cosine answer
 similarity/relevancy, and an optional LLM judge that is off by default. Metric versions and
 the judge model/prompt version are recorded so results are interpretable and reproducible.

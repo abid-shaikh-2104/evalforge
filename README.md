@@ -260,3 +260,8 @@ All variables are documented in [.env.example](.env.example). Key settings:
 - [Interview notes](docs/INTERVIEW_NOTES.md)
 - [Resume bullets](docs/RESUME_BULLETS.md)
 - [Implementation status](docs/IMPLEMENTATION_STATUS.md)
+- [Project blueprint](docs/PROJECT_BLUEPRINT.md)
+
+## License
+
+[MIT](LICENSE) © 2026 Abid Shaikh

@@ -283,13 +283,10 @@ review/approval.
 - Stale `running` jobs after a hard crash are retried only when manually requeued; there is
   no automatic lock-timeout reclaim yet.
 - Access tokens are stored in `localStorage`; no refresh-token or revocation flow yet.
-- The committed `backend/Dockerfile` installs online (used by CI/deploy). A local-only,
-  git-ignored offline variant (`Dockerfile.offline` + `docker-compose.offline.yml` using a
-  host wheelhouse) exists for environments without reliable image-build networking; its
+- The committed `backend/Dockerfile` installs online (used by CI/deploy). An offline build
+  variant (`Dockerfile.offline` + `docker-compose.offline.yml`, git-ignored, using a host
+  wheelhouse) exists for environments without reliable image-build networking; its
   wheelhouse must be regenerated after dependency changes.
-- Docker Desktop's VM DNS was unreliable in this environment; it was pointed at
-  `1.1.1.1`/`8.8.8.8` via `~/.docker/daemon.json` (host-local, not in the repo).
-- Host Python is 3.14; backend is pinned to Python 3.12 (Docker + `uv`).
 
 ## Decisions
 
