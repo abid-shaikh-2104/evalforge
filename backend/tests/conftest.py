@@ -20,11 +20,13 @@ os.environ.setdefault(
     "DATABASE_URL",
     "postgresql+psycopg://evalforge:evalforge@localhost:5432/evalforge",
 )
-os.environ.setdefault("ENVIRONMENT", "test")
-os.environ.setdefault("JWT_SECRET_KEY", "test-secret-key-with-enough-length")
-os.environ.setdefault("MAX_UPLOAD_BYTES", "1048576")
-os.environ.setdefault("JOB_MAX_ATTEMPTS", "1")
-os.environ.setdefault("RATE_LIMIT_ENABLED", "false")
+# Force test-critical settings so a local/Docker environment cannot leak in
+# (e.g. RATE_LIMIT_ENABLED=true from docker-compose would cause 429s in tests).
+os.environ["ENVIRONMENT"] = "test"
+os.environ["JWT_SECRET_KEY"] = "test-secret-key-with-enough-length"
+os.environ["MAX_UPLOAD_BYTES"] = "1048576"
+os.environ["JOB_MAX_ATTEMPTS"] = "1"
+os.environ["RATE_LIMIT_ENABLED"] = "false"
 
 import app.models  # noqa: E402, F401
 from app.db.base import Base  # noqa: E402
