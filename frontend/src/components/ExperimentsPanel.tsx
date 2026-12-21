@@ -406,7 +406,7 @@ export function ExperimentsPanel({ token, project, readOnly = false }: Experimen
             metrics: {selectedExperiment.config.evaluation.metrics.map(metricLabel).join(', ')}
           </p>
 
-          {selectedExperiment.started_at || selectedExperiment.finished_at && (
+          {(selectedExperiment.started_at || selectedExperiment.finished_at) && (
             <ExecutionTimeline
               startedAt={selectedExperiment.started_at}
               finishedAt={selectedExperiment.finished_at}
