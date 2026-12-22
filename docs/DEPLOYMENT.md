@@ -1,8 +1,21 @@
 # Deployment
 
 > Status: M8 adds a public read-only demo mode, an idempotent seed task, and
-> hosted-deployment assets (`render.yaml`, Cloudflare Pages redirects). A live
-> deployment still requires accounts on the hosting providers.
+> hosted-deployment assets (`render.yaml`, Cloudflare Pages redirects). The project
+> is deployed on free tiers — see [Live deployment](#live-deployment).
+
+## Live deployment
+
+| Component | Provider | URL |
+|---|---|---|
+| Frontend (static React build) | Cloudflare Pages | https://evalforge.pages.dev |
+| API (FastAPI, Docker) | Render free web service | https://evalforge-api-l9g1.onrender.com |
+| PostgreSQL + pgvector | Supabase free project | private (`DATABASE_URL` on Render) |
+
+Both frontend and API deploy automatically on every push to `main`. The Render service
+runs `alembic upgrade head` and seeds the demo on startup, sleeps after 15 minutes without
+traffic (30–60s cold start), and has registration disabled (`ALLOW_REGISTRATION=false`).
+`CORS_ORIGINS` on Render is set to `https://evalforge.pages.dev`.
 
 ## Topology
 

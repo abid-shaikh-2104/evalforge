@@ -2,8 +2,8 @@
 
 ## Current milestone
 
-**M8 — Deployment and Portfolio** — implemented and verified locally. Awaiting
-review/approval.
+**M8 — Deployment and Portfolio** — implemented, verified locally, and deployed live
+(https://evalforge.pages.dev).
 
 ## Completed (M8)
 
@@ -223,8 +223,14 @@ review/approval.
 - Live (Docker Compose): M5 live verification below remains valid. Docker was unavailable
   in the M7/M8 verification environment, so the SQS adapter was additionally smoke-tested
   against moto's in-process SQS emulator (publish, claim, acknowledge, reject, and
-  dead-letter delivery). A hosted deployment and a recorded video were not produced because
-  they require external accounts/browser tooling.
+  dead-letter delivery). The demo video is not yet recorded.
+- Live (hosted): frontend at https://evalforge.pages.dev (Cloudflare Pages), API at
+  https://evalforge-api-l9g1.onrender.com (Render free web service), database on Supabase
+  PostgreSQL + pgvector. Verified: API health reports `ok` with `pgvector: true`; migrations
+  and the demo seed ran on startup; `/api/v1/demo` reports `seeded=true` and
+  `registration_enabled=false`; a real browser loaded the landing page, entered the demo,
+  and rendered the seeded dashboard (3/3 documents indexed, 2/2 experiments passed); a demo
+  write returned `403`, registration returned `403`, and CORS allows the Pages origin.
 - Live (Docker Compose): API, worker, and frontend rebuilt and healthy. Two documents were
   indexed; a CSV imported 2 examples with 1 duplicate skipped; an experiment ran to
   `succeeded` with 2/2 examples, all five aggregate metrics, contents, and persisted
@@ -244,8 +250,8 @@ review/approval.
   or gateway-level limiting.
 - The public read-only demo is enforced through a demo-user flag and short-lived bearer
   token. It requires a seeded database; if the seed is missing, `/demo/session` returns
-  `503` and the landing page hides the entry point. A live hosted URL and demo video are not
-  yet produced because they require external provider accounts and recording tools.
+  `503` and the landing page hides the entry point. The demo is hosted at
+  https://evalforge.pages.dev; the demo video is not yet recorded.
 - `SEED_DEMO_ON_STARTUP` is suitable for a single free-tier instance. Multiple instances
   starting simultaneously rely on the seed's idempotency and the unique email constraint;
   run the seed once as a release step if scaling.
@@ -330,6 +336,6 @@ review/approval.
 
 ## Next milestone
 
-**None — M0–M8 complete.** Remaining external tasks are to create provider accounts, deploy
-the API/frontend, verify the live URL, and record the demo video using
-[docs/DEMO_SCRIPT.md](DEMO_SCRIPT.md).
+**None — M0–M8 complete and deployed live at https://evalforge.pages.dev.** Remaining
+optional tasks: record the demo video using [docs/DEMO_SCRIPT.md](DEMO_SCRIPT.md) and add a
+GitHub social preview image.
