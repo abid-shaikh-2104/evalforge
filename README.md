@@ -12,11 +12,19 @@ executes repeatable evaluation experiments, and exposes traces for inspection.
 >
 > **Live demo:** [https://evalforge.pages.dev](https://evalforge.pages.dev) — explore seeded
 > sample data in read-only mode; no account or API key is required. The API runs on Render's
-> free tier and sleeps when idle, so the first request may take 30–60 seconds to wake. See
+> free tier and sleeps when idle, so the first request may take 30–60 seconds to wake.
+>
+> **Demo video:** [watch the 1:48 walkthrough](docs/demo/evalforge-demo.mp4) — a captioned,
+> silent screencast of the hosted demo. See
 > [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md) and the
 > [deployment guide](docs/DEPLOYMENT.md).
 
 ## Screenshots
+
+[![Watch the EvalForge demo walkthrough](docs/screenshots/demo-poster.png)](docs/demo/evalforge-demo.mp4)
+
+*Captioned, silent walkthrough of the live read-only demo: landing → documents → datasets →
+experiments → comparison → traces.*
 
 | Grounded query with retrieved sources | Experiment metrics and per-example results |
 |---|---|
@@ -256,8 +264,10 @@ All variables are documented in [.env.example](.env.example). Key settings:
 - The public demo is read-only by design. A hosted writable deployment needs a worker and
   object storage, and Render's free tier does not include background workers.
 - Hosted free tiers can sleep, pause, or expire. The live demo runs on Render (sleeps after
-  15 minutes idle), Supabase (pauses after ~7 days of low activity), and Cloudflare Pages;
-  the demo video is not yet recorded.
+  15 minutes idle), Supabase (pauses after ~7 days of low activity), and Cloudflare Pages.
+  A scheduled GitHub Actions workflow (`.github/workflows/keepalive.yml`) pings the API
+  health endpoint every 10 minutes to keep Render warm and Supabase active; GitHub disables
+  scheduled workflows after 60 days without repository activity.
 - Demo metrics are the project's documented custom heuristics over deterministic mock/hash
   providers; they are not RAGAS scores and should not be presented as benchmarks.
 
@@ -271,6 +281,7 @@ All variables are documented in [.env.example](.env.example). Key settings:
 - [Failure modes](docs/FAILURE_MODES.md)
 - [Security](docs/SECURITY.md)
 - [Demo script](docs/DEMO_SCRIPT.md)
+- [Demo video](docs/demo/evalforge-demo.mp4)
 - [Interview notes](docs/INTERVIEW_NOTES.md)
 - [Resume bullets](docs/RESUME_BULLETS.md)
 - [Implementation status](docs/IMPLEMENTATION_STATUS.md)

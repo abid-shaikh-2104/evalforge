@@ -17,6 +17,24 @@ runs `alembic upgrade head` and seeds the demo on startup, sleeps after 15 minut
 traffic (30–60s cold start), and has registration disabled (`ALLOW_REGISTRATION=false`).
 `CORS_ORIGINS` on Render is set to `https://evalforge.pages.dev`.
 
+### Keeping free tiers warm
+
+`.github/workflows/keepalive.yml` runs every 10 minutes (and on manual dispatch) and GETs
+`/api/v1/health`, which also checks PostgreSQL connectivity. This keeps the Render free web
+service from sleeping after 15 minutes idle and exercises Supabase so the project does not
+pause after ~7 days of low activity.
+
+Caveats: GitHub Actions cron can be delayed at peak times, and GitHub disables scheduled
+workflows after 60 days without repository activity. Trigger `workflow_dispatch` or push a
+commit to re-enable it. For stricter uptime, point an external pinger (for example
+cron-job.org or UptimeRobot on a free tier) at the same health URL.
+
+### Social preview
+
+`docs/screenshots/social-preview.png` (1280×640) is the repository social preview image. The
+GitHub API does not expose social preview uploads, so set it once from the web UI:
+**Settings → Social preview → Edit → Upload an image**.
+
 ## Topology
 
 ```text

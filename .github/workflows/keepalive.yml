@@ -1,0 +1,38 @@
+name: Keep demo warm
+
+on:
+  schedule:
+    # GitHub Actions schedules may be delayed a few minutes under load.
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: keepalive
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    name: Ping API health
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Keep Render and Supabase active
+        run: |
+          set -euo pipefail
+          url="https://evalforge-api-l9g1.onrender.com/api/v1/health"
+          for attempt in 1 2 3; do
+            code=$(curl -sS -m 90 -o /tmp/health.json -w '%{http_code}' "$url" || true)
+            if [ "$code" = "200" ]; then
+              cat /tmp/health.json
+              echo
+              exit 0
+            fi
+            echo "Attempt ${attempt} returned HTTP ${code}; retrying shortly..."
+            sleep 20
+          done
+          echo "Health check failed after 3 attempts"
+          cat /tmp/health.json 2>/dev/null || true
+          exit 1

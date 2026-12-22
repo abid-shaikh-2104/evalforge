@@ -41,6 +41,10 @@
   - New `docs/DEMO_SCRIPT.md`, `docs/INTERVIEW_NOTES.md`, and `docs/RESUME_BULLETS.md`.
   - README now includes a Mermaid architecture diagram, demo instructions, and links to
     the portfolio deliverables.
+  - Captioned, silent walkthrough recorded from the live demo at
+    `docs/demo/evalforge-demo.mp4`; social preview image at
+    `docs/screenshots/social-preview.png`; scheduled `.github/workflows/keepalive.yml`
+    pings `/api/v1/health` every 10 minutes to keep Render warm and Supabase active.
 - Tests: `backend/tests/test_demo.py` covers status/session, seeded navigation, read-only
   rejection, registration closure, idempotent/resettable seed, and seeded document/dataset
   counts.
@@ -223,7 +227,7 @@
 - Live (Docker Compose): M5 live verification below remains valid. Docker was unavailable
   in the M7/M8 verification environment, so the SQS adapter was additionally smoke-tested
   against moto's in-process SQS emulator (publish, claim, acknowledge, reject, and
-  dead-letter delivery). The demo video is not yet recorded.
+  dead-letter delivery).
 - Live (hosted): frontend at https://evalforge.pages.dev (Cloudflare Pages), API at
   https://evalforge-api-l9g1.onrender.com (Render free web service), database on Supabase
   PostgreSQL + pgvector. Verified: API health reports `ok` with `pgvector: true`; migrations
@@ -251,7 +255,7 @@
 - The public read-only demo is enforced through a demo-user flag and short-lived bearer
   token. It requires a seeded database; if the seed is missing, `/demo/session` returns
   `503` and the landing page hides the entry point. The demo is hosted at
-  https://evalforge.pages.dev; the demo video is not yet recorded.
+  https://evalforge.pages.dev and recorded in `docs/demo/evalforge-demo.mp4`.
 - `SEED_DEMO_ON_STARTUP` is suitable for a single free-tier instance. Multiple instances
   starting simultaneously rely on the seed's idempotency and the unique email constraint;
   run the seed once as a release step if scaling.
@@ -336,6 +340,7 @@
 
 ## Next milestone
 
-**None — M0–M8 complete and deployed live at https://evalforge.pages.dev.** Remaining
-optional tasks: record the demo video using [docs/DEMO_SCRIPT.md](DEMO_SCRIPT.md) and add a
-GitHub social preview image.
+**None — M0–M8 complete, deployed live at https://evalforge.pages.dev, and recorded in
+[docs/demo/evalforge-demo.mp4](demo/evalforge-demo.mp4).** Optional polish remaining: upload
+`docs/screenshots/social-preview.png` in GitHub repository settings (social preview can only
+be set from the web UI) and keep the scheduled keepalive workflow enabled.

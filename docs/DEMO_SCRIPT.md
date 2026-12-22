@@ -1,7 +1,12 @@
 # Demo Script
 
-A 4–6 minute walkthrough for interviews or a recorded video. The public demo is read-only;
-use a local writable account when recording uploads or experiment launches.
+A 4–6 minute walkthrough for interviews. The public demo is read-only; use a local writable
+account when recording uploads or experiment launches.
+
+> **Recorded walkthrough:** [evalforge-demo.mp4](demo/evalforge-demo.mp4) — a captioned,
+> silent screencast of the hosted read-only demo (landing → documents → datasets →
+> experiments → comparison → traces). The script below is the longer interview version and
+> covers the local writable flow.
 
 ## Before recording
 

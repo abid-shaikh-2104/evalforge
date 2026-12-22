@@ -47,6 +47,7 @@ React · TypeScript · FastAPI · Python · PostgreSQL/pgvector · SQLAlchemy ·
 - "Reduced evaluation time by X%" or any fabricated performance/accuracy number.
 - "Production-grade security" or "exactly-once processing."
 - "Canonical RAGAS metrics" — the project uses documented custom heuristics.
-- "Deployed live" or "recorded demo video" until the URL/video actually exists.
+- Uptime or availability guarantees — the public demo runs on free tiers that can sleep or
+  pause.
 - Support for arbitrary embedding models; the schema and provider are fixed at 256-dimension
   hashing vectors in this version.
