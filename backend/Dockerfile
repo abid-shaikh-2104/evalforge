@@ -16,10 +16,12 @@ COPY app ./app
 COPY tests ./tests
 COPY alembic.ini ./
 COPY migrations ./migrations
+COPY start.sh ./start.sh
+RUN chmod +x ./start.sh
 
 ENV PATH="/app/.venv/bin:$PATH"
 
 EXPOSE 8000
 
 # Hosted platforms set PORT; local Docker Compose falls back to 8000.
-CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
+CMD ["./start.sh"]
